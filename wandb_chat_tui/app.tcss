@@ -1,0 +1,158 @@
+/* Main layout */
+Screen {
+    align: center middle;
+}
+
+/* Header styling */
+Header {
+    dock: top;
+    height: 3;
+    background: $primary;
+    color: $text;
+}
+
+Header > Label {
+    content-align: center middle;
+    text-style: bold;
+}
+
+/* Status bar */
+StatusBar {
+    dock: top;
+    height: 1;
+    background: $primary-darken-2;
+    content-align: center middle;
+    padding: 0 2;
+}
+
+/* Settings panel */
+SettingsPanel {
+    height: auto;
+    padding: 1;
+    border-bottom: solid $primary-darken-2;
+}
+
+.settings-title {
+    text-align: center;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+.setting-row {
+    height: auto;
+    margin: 1 0;
+}
+
+.setting-row Input {
+    width: 1fr;
+}
+
+.setting-row Input#url-input {
+    width: 40;
+}
+
+.setting-row Input#key-input {
+    width: 30;
+}
+
+.setting-row Input#model-input {
+    width: 25;
+}
+
+.setting-row Input#max-tokens-input {
+    width: 8;
+}
+
+.setting-row Input#temp-input {
+    width: 8;
+}
+
+.setting-row Input#system-input {
+    width: 1fr;
+}
+
+.setting-label {
+    width: 10;
+    content-align: right middle;
+}
+
+.button-row {
+    height: auto;
+    margin-top: 1;
+    content-align: center middle;
+}
+
+.button-row Button {
+    margin: 0 1;
+}
+
+/* Chat container */
+#chat-container {
+    width: 100%;
+    height: 1fr;
+    border: round $primary-darken-2;
+    background: $surface;
+}
+
+ChatView {
+    padding: 1;
+}
+
+/* Message styling */
+.message-container {
+    margin: 1 0;
+    padding: 1;
+    border: solid $primary-darken-3;
+}
+
+.message-container.user {
+    background: $primary-darken-3;
+    border-left: outer $accent;
+}
+
+.message-container.assistant {
+    background: $surface-lighten-1;
+    border-left: outer $success;
+}
+
+.message-header {
+    margin-bottom: 1;
+}
+
+.user-header {
+    color: $accent;
+}
+
+.assistant-header {
+    color: $success;
+}
+
+.message-content {
+    margin: 1 0;
+}
+
+.message-meta {
+    color: $text-muted;
+    text-style: dim;
+    text-align: right;
+}
+
+/* Input area */
+#input-area {
+    height: auto;
+    padding: 1 0;
+    dock: bottom;
+}
+
+#input-area Input {
+    width: 1fr;
+}
+
+#input-area Button {
+    margin-left: 1;
+}
+
+/* Footer */
+Footer {
+    dock: bottom;
+}
