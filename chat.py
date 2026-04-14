@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Simple entry point to run the W&B Chat TUI."""
+"""🐝 Simple entry point to run the HiveMind Chat TUI."""
 import sys
-sys.path.insert(0, '/Users/danielbolus/.cline/worktrees/baf93/wandb cline')
+sys.path.insert(0, '/Users/danielbolus/.cline/worktrees/b10bb/wandb cline')
 
 from wandb_chat_tui.app import main
 

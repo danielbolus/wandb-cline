@@ -1,4 +1,4 @@
-"""Widget components for W&B Chat TUI."""
+"""Widget components for HiveMind Chat TUI."""
 import os
 from typing import List, Dict, Any, Optional
 from textual.app import ComposeResult
@@ -16,7 +16,13 @@ from .models import Message
 
 
 class MessageWidget(Static):
-    """Widget to display a chat message."""
+    """Widget to display a chat message in the hive."""
+    
+    BEE_ICONS = {
+        "user": "🐝",    # Worker bee
+        "assistant": "👑",  # Queen bee
+        "system": "🏠",   # Hive
+    }
     
     def __init__(self, message: Message, **kwargs):
         self.message = message
@@ -25,18 +31,18 @@ class MessageWidget(Static):
     def compose(self) -> ComposeResult:
         with Container(classes=f"message-container {self.message.role}"):
             if self.message.role == "user":
-                yield Label("[b]You[/b]", classes="message-header user-header")
+                yield Label(f"[b]{self.BEE_ICONS['user']} You[/b]", classes="message-header user-header")
             else:
-                header_text = "[b]Assistant[/b]"
+                header_text = f"[b]{self.BEE_ICONS['assistant']} Queen Bee[/b]"
                 if self.message.model:
                     header_text += f" [dim]({self.message.model})[/dim]"
                 yield Label(header_text, classes="message-header assistant-header")
             
             yield Markdown(self.message.content, classes="message-content")
             
-            meta_parts = [f"🕐 {self.message.timestamp.strftime('%H:%M:%S')}"]
+            meta_parts = [f"⏰ {self.message.timestamp.strftime('%H:%M:%S')}"]
             if self.message.tokens_used:
-                meta_parts.append(f"📝 {self.message.tokens_used} tokens")
+                meta_parts.append(f"🍯 {self.message.tokens_used} drops")
             if self.message.latency_ms:
                 meta_parts.append(f"⚡ {self.message.latency_ms:.0f}ms")
             
@@ -44,7 +50,7 @@ class MessageWidget(Static):
 
 
 class ChatView(VerticalScroll):
-    """Scrollable view for chat messages."""
+    """Scrollable view for hive messages."""
     
     def __init__(self, **kwargs):
         self.messages: List[Message] = []
@@ -68,7 +74,7 @@ class ChatView(VerticalScroll):
 
 
 class SettingsPanel(Container):
-    """Settings panel for configuring the chat."""
+    """Hive settings panel for configuring the chat."""
     
     DEFAULT_CSS = """
     SettingsPanel {
@@ -87,29 +93,29 @@ class SettingsPanel(Container):
         super().__init__(**kwargs)
     
     def compose(self) -> ComposeResult:
-        yield Label("[b]W&B Inference Settings[/b]", classes="settings-title")
+        yield Label("[b]🏠 Hive Settings 🍯[/b]", classes="settings-title")
         
         with Horizontal(classes="setting-row"):
-            yield Label("URL:", classes="setting-label")
+            yield Label("Hive URL:", classes="setting-label")
             self.url_input = Input(value=self.inference_url, id="url-input")
             yield self.url_input
         
         with Horizontal(classes="setting-row"):
-            yield Label("API Key:", classes="setting-label")
+            yield Label("🐝 Key:", classes="setting-label")
             self.key_input = Input(value=self.api_key, password=True, id="key-input")
             yield self.key_input
         
         with Horizontal(classes="setting-row"):
-            yield Label("Model:", classes="setting-label")
+            yield Label("Queen Model:", classes="setting-label")
             self.model_input = Input(value=self.model, id="model-input")
             yield self.model_input
             
-            yield Label("Max Tokens:", classes="setting-label")
+            yield Label("🍯 Drops:", classes="setting-label")
             self.max_tokens_input = Input(value="4096", id="max-tokens-input")
             yield self.max_tokens_input
         
         with Horizontal(classes="setting-row"):
-            yield Label("Temp:", classes="setting-label")
+            yield Label("Buzz:", classes="setting-label")
             self.temp_input = Input(value="0.7", id="temp-input")
             yield self.temp_input
             
@@ -118,8 +124,8 @@ class SettingsPanel(Container):
             yield self.system_input
         
         with Horizontal(classes="button-row"):
-            yield Button("💾 Save", variant="primary", id="save-settings")
-            yield Button("🧪 Test", variant="default", id="test-connection")
+            yield Button("🍯 Save", variant="primary", id="save-settings")
+            yield Button("🌸 Test", variant="default", id="test-connection")
     
     def get_settings(self) -> Dict[str, Any]:
         return {
@@ -133,13 +139,13 @@ class SettingsPanel(Container):
 
 
 class StatusBar(Static):
-    """Status bar showing connection and model info."""
+    """Status bar showing hive connection and queen info."""
     
-    status = reactive("⭕ Ready")
+    status = reactive("🔴 Hive Ready")
     model = reactive("")
     
     def render(self) -> str:
         parts = [f"{self.status}"]
         if self.model:
-            parts.append(f"Model: {self.model}")
+            parts.append(f"Queen: {self.model}")
         return " | ".join(parts)

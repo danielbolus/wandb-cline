@@ -1,14 +1,28 @@
+/* 🐝 HiveMind Theme - Buzzing with beeautiful colors! */
+
+/* Define bee colors */
+$bee-gold: #FFC107;
+$bee-amber: #FF9800;
+$bee-yellow: #FFEB3B;
+$bee-black: #1a1a1a;
+$bee-dark: #2d2d2d;
+$bee-honey: #F57F17;
+$bee-cream: #FFF8E1;
+$bee-blossom: #F48FB1;
+$bee-wax: #FFFDE7;
+$bee-alt-black: #212121;
+
 /* Main layout */
 Screen {
     align: center middle;
 }
 
-/* Header styling */
+/* Header styling - Gold honeycomb */
 Header {
     dock: top;
     height: 3;
-    background: $primary;
-    color: $text;
+    background: $bee-gold;
+    color: $bee-black;
 }
 
 Header > Label {
@@ -16,26 +30,29 @@ Header > Label {
     text-style: bold;
 }
 
-/* Status bar */
+/* Status bar - Dark honey */
 StatusBar {
     dock: top;
     height: 1;
-    background: $primary-darken-2;
+    background: $bee-amber;
     content-align: center middle;
     padding: 0 2;
+    color: $bee-black;
 }
 
-/* Settings panel */
+/* Settings panel - Honeycomb */
 SettingsPanel {
     height: auto;
     padding: 1;
-    border-bottom: solid $primary-darken-2;
+    border-bottom: solid $bee-honey;
+    background: $bee-wax;
 }
 
 .settings-title {
     text-align: center;
     text-style: bold;
     margin-bottom: 1;
+    color: $bee-honey;
 }
 
 .setting-row {
@@ -45,6 +62,8 @@ SettingsPanel {
 
 .setting-row Input {
     width: 1fr;
+    background: $bee-cream;
+    border: solid $bee-gold;
 }
 
 .setting-row Input#url-input {
@@ -72,8 +91,9 @@ SettingsPanel {
 }
 
 .setting-label {
-    width: 10;
+    width: 12;
     content-align: right middle;
+    color: $bee-honey;
 }
 
 .button-row {
@@ -84,47 +104,56 @@ SettingsPanel {
 
 .button-row Button {
     margin: 0 1;
+    background: $bee-gold;
+    color: $bee-black;
 }
 
-/* Chat container */
+.button-row Button:hover {
+    background: $bee-amber;
+}
+
+/* Chat container - Honey pot */
 #chat-container {
     width: 100%;
     height: 1fr;
-    border: round $primary-darken-2;
-    background: $surface;
+    border: round $bee-gold;
+    background: $bee-cream;
 }
 
 ChatView {
     padding: 1;
+    background: $bee-wax;
 }
 
-/* Message styling */
+/* Message styling - Bee theme */
 .message-container {
     margin: 1 0;
     padding: 1;
-    border: solid $primary-darken-3;
+    border: solid $bee-gold;
+    background: $bee-wax;
 }
 
 .message-container.user {
-    background: $primary-darken-3;
-    border-left: outer $accent;
+    background: $bee-yellow;
+    border-left: outer $bee-gold;
 }
 
 .message-container.assistant {
-    background: $surface-lighten-1;
-    border-left: outer $success;
+    background: $bee-cream;
+    border-left: outer $bee-honey;
 }
 
 .message-header {
     margin-bottom: 1;
+    text-style: bold;
 }
 
 .user-header {
-    color: $accent;
+    color: $bee-honey;
 }
 
 .assistant-header {
-    color: $success;
+    color: $bee-amber;
 }
 
 .message-content {
@@ -132,27 +161,64 @@ ChatView {
 }
 
 .message-meta {
-    color: $text-muted;
+    color: $bee-dark;
     text-style: dim;
     text-align: right;
 }
 
-/* Input area */
+/* Input area - At the hive */
 #input-area {
     height: auto;
     padding: 1 0;
     dock: bottom;
+    background: $bee-wax;
 }
 
 #input-area Input {
     width: 1fr;
+    background: $bee-cream;
+    border: solid $bee-gold;
+}
+
+#input-area Input:focus {
+    border: solid $bee-amber;
 }
 
 #input-area Button {
     margin-left: 1;
+    background: $bee-gold;
+    color: $bee-black;
+}
+
+#input-area Button:hover {
+    background: $bee-amber;
 }
 
 /* Footer */
 Footer {
     dock: bottom;
+    background: $bee-gold;
+    color: $bee-black;
+}
+
+Footer > Label {
+    color: $bee-black;
+}
+
+/* Scrollbar styling - Honey trail */
+ScrollBar {
+    background: $bee-cream;
+}
+
+ScrollBar:vertical {
+    background: $bee-cream;
+    width: 1;
+}
+
+ScrollBar > ScrollBarThumb {
+    background: $bee-gold;
+}
+
+ScrollBar > ScrollBarThumb:hover {
+    background: $bee-amber;
 }

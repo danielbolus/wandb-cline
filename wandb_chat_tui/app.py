@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""W&B Inference Chat TUI - A Claude-like terminal UI for W&B model inference."""
+"""🐝 HiveMind Chat TUI - A bee-themed terminal UI for W&B model inference."""
 
 import os
 import httpx
@@ -12,15 +12,15 @@ from .models import Message
 from .widgets import ChatView, SettingsPanel, StatusBar
 
 
-class WandbChatTUI(App):
-    """W&B Inference Chat TUI Application."""
+class HiveMindChatTUI(App):
+    """HiveMind Chat TUI Application - Where the bees buzz with AI."""
     
     CSS_PATH = "app.tcss"
     
     BINDINGS = [
-        Binding("ctrl+c", "quit", "Quit", show=True),
-        Binding("ctrl+l", "clear", "Clear Chat", show=True),
-        Binding("ctrl+s", "toggle_settings", "Settings", show=True),
+        Binding("ctrl+c", "quit", "Buzz Off", show=True),
+        Binding("ctrl+l", "clear", "Clear Hive", show=True),
+        Binding("ctrl+s", "toggle_settings", "Hive Settings", show=True),
         Binding("enter", "send", "Send", show=False),
     ]
     
@@ -42,34 +42,36 @@ class WandbChatTUI(App):
         
         with Horizontal(id="input-area"):
             self.input_widget = Input(
-                placeholder="Type your message and press Enter...",
+                placeholder="🌸 Type your message and press Enter to buzz...",
                 id="message-input"
             )
             yield self.input_widget
-            yield Button("Send", variant="primary", id="send-btn")
+            yield Button("🐝 Send", variant="primary", id="send-btn")
         
         yield Footer()
 
     def on_mount(self) -> None:
-        self.title = "W&B Inference Chat"
-        self.sub_title = "Claude-like TUI for wandb inference"
+        self.title = "🐝 HiveMind Inference Chat 🍯"
+        self.sub_title = "Buzzing with W&B AI magic"
         
         status_bar = self.query_one(StatusBar)
         status_bar.model = self.settings_panel.get_settings().get("model", "")
-        status_bar.status = "⭕ Ready"
+        status_bar.status = "🔴 Hive Ready"
         
         welcome_msg = Message(
             role="assistant",
-            content="""👋 Welcome to **W&B Inference Chat**!
+            content="""🐝 **Welcome to HiveMind!** 🍯
+
+Buzz into the hive and chat with our Queen Bee AI!
 
 To get started:
-1. Enter your W&B credentials in the settings above
-2. Click "Test" to verify the connection
-3. Type your message below and press Enter
+1. 🏠 Enter your W&B credentials in the hive settings above
+2. 🌸 Click "Test" to check the hive connection
+3. 💬 Type your message below and press Enter
 
-**Shortcuts:** Enter=Send, Ctrl+L=Clear, Ctrl+S=Toggle Settings, Ctrl+C=Quit
+**Shortcuts:** Enter=Send Message 💌 | Ctrl+L=Clear Hive | Ctrl+S=Toggle Settings | Ctrl+C=Buzz Off
 
-How can I help you today?""",
+How can this busy bee help you today? 🌸""",
             model="system"
         )
         self.chat_view.add_message(welcome_msg)
@@ -125,14 +127,14 @@ How can I help you today?""",
         if not settings.get("api_key"):
             error_msg = Message(
                 role="assistant",
-                content="⚠️ **Error:** Please set your W&B API key in settings",
+                content="🚫 **Hive Warning:** Please set your W&B API key in settings!",
                 model="error"
             )
             self.app.call_from_thread(self.chat_view.add_message, error_msg)
             self.is_generating = False
             return
         
-        status_bar.status = "🟡 Generating..."
+        status_bar.status = "🟡 Collecting nectar..."
         start_time = time.time()
         
         try:
@@ -168,10 +170,10 @@ How can I help you today?""",
                 tokens_used = data.get("usage", {}).get("total_tokens")
                 
         except httpx.HTTPStatusError as e:
-            content = f"⚠️ **HTTP Error {e.response.status_code}:**\n```\n{e.response.text}\n```"
+            content = f"🚫 **HTTP Error {e.response.status_code}:**\n```\n{e.response.text}\n```"
             tokens_used = None
         except Exception as e:
-            content = f"⚠️ **Error:** {str(e)}"
+            content = f"🚫 **Hive Error:** {str(e)}"
             tokens_used = None
         
         latency_ms = (time.time() - start_time) * 1000
@@ -185,7 +187,7 @@ How can I help you today?""",
         )
         
         self.app.call_from_thread(self.chat_view.add_message, assistant_msg)
-        status_bar.status = "🟢 Connected"
+        status_bar.status = "🟢 Hive Active"
         self.is_generating = False
     
     def save_settings(self) -> None:
@@ -196,17 +198,17 @@ How can I help you today?""",
         
         status_bar = self.query_one(StatusBar)
         status_bar.model = settings["model"]
-        self.notify("Settings saved!", severity="information")
+        self.notify("🍯 Hive settings saved!", severity="information")
     
     async def test_connection(self) -> None:
         settings = self.settings_panel.get_settings()
         status_bar = self.query_one(StatusBar)
         
         if not settings.get("api_key"):
-            self.notify("Please enter an API key", severity="error")
+            self.notify("🚫 Please enter an API key first!", severity="error")
             return
         
-        status_bar.status = "🟡 Testing..."
+        status_bar.status = "🟡 Checking hive..."
         
         try:
             headers = {
@@ -226,17 +228,17 @@ How can I help you today?""",
                 models = data.get("data", [])
                 model_names = [m.get("id", "unknown") for m in models[:5]]
                 
-                msg = f"Connection successful! Available models: {', '.join(model_names)}"
+                msg = f"🐝 Hive connection successful! Available queens: {', '.join(model_names)}"
                 self.notify(msg, severity="information", timeout=10)
-                status_bar.status = "🟢 Connected"
+                status_bar.status = "🟢 Hive Active"
                 
         except Exception as e:
-            self.notify(f"❌ Connection failed: {str(e)}", severity="error")
-            status_bar.status = "🔴 Error"
+            self.notify(f"🚫 Connection failed: {str(e)}", severity="error")
+            status_bar.status = "🔴 Hive Offline"
 
 
 def main():
-    app = WandbChatTUI()
+    app = HiveMindChatTUI()
     app.run()
 
 
